@@ -36,6 +36,15 @@ describe("solve", () => {
     });
   }
 
+  it("respects a strict days-in-a-row limit and long rest", () => {
+    const inst = generateInstance({ seed: 21, employees: 14, days: 14, load: 0.7 });
+    inst.rules.maxConsecutiveDays = 2;
+    inst.rules.minRestMinutes = 16 * 60;
+    const r = solve(inst, [], { seed: 1, iterations: 40_000 });
+    expect(r.score.hard).toBe(0);
+    expect(r.assignments.length).toBeGreaterThan(50);
+  });
+
   it("is reproducible for a seed", () => {
     const inst = generateInstance({ seed: 9 });
     const a = solve(inst, [], { seed: 5, iterations: 20_000 });
