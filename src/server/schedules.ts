@@ -117,6 +117,8 @@ export async function getSchedule(db: Db, teamId: number, scheduleId: number) {
     rules: instance.rules,
     employees: instance.employees,
     shifts: instance.shifts,
+    unavailability: instance.unavailability,
+    preferences: instance.preferences,
     assignments,
     score: ev.score,
     violations: ev.violations,
