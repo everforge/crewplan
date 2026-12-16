@@ -25,7 +25,9 @@ describe("auth and teams", () => {
   it("enforces roles: viewers read, managers edit, owners manage members", async () => {
     const { base, general } = await newTeam(call, owner);
     expect((await call(owner, "PUT", `${base}/members`, { email: "other@example.com", role: "viewer" })).status).toBe(200);
-    expect((await call(other, "GET", `${base}/employees`)).body).toHaveLength(5);
+    const list = (await call(other, "GET", `${base}/employees`)).body;
+    expect(list).toHaveLength(5);
+    expect(list.find((e: { name: string }) => e.name === "Ada").skillIds).toEqual([expect.any(Number), expect.any(Number)]);
     expect((await call(other, "POST", `${base}/employees`, { name: "X", minWeekMinutes: 0, maxWeekMinutes: 60, skillIds: [general] })).status).toBe(403);
     await call(owner, "PUT", `${base}/members`, { email: "other@example.com", role: "manager" });
     expect((await call(other, "POST", `${base}/employees`, { name: "X", minWeekMinutes: 0, maxWeekMinutes: 60, skillIds: [general] })).status).toBe(201);

@@ -37,7 +37,7 @@ export async function deleteSkill(db: Db, teamId: number, skillId: number) {
 
 // ---------------------------------------------------------------- employees
 export async function listEmployees(db: Db, teamId: number) {
-  return (
+  const r = (
     await db.query(
       `SELECT e.id, e.name, e.min_week_minutes AS "minWeekMinutes", e.max_week_minutes AS "maxWeekMinutes", e.active,
               COALESCE(array_agg(es.skill_id ORDER BY es.skill_id) FILTER (WHERE es.skill_id IS NOT NULL), '{}') AS "skillIds"
@@ -46,6 +46,8 @@ export async function listEmployees(db: Db, teamId: number) {
       [teamId],
     )
   ).rows;
+  // bigint[] comes back as strings.
+  return r.map((e) => ({ ...e, skillIds: e.skillIds.map(Number) }));
 }
 
 async function setSkills(c: import("./db.js").Client, teamId: number, employeeId: number, skillIds: number[]) {
