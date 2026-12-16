@@ -12,6 +12,7 @@
     "db": "tsx scripts/db.ts",
     "migrate": "tsx src/server/migrate-cli.ts",
     "seed": "tsx scripts/seed.ts",
+    "bench": "tsx scripts/bench.ts",
     "dev:server": "tsx watch src/server/main.ts",
     "dev:web": "vite",
     "build": "vite build",
